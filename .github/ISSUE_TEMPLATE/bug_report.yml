@@ -1,0 +1,75 @@
+name: Bug report
+description: Something does not work on a PerleOS build
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search the open and closed issues first. The [README](https://github.com/PerleOS/issues#what-a-useful-report-contains) explains how to take a log.
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - j706f (Lenovo Tab P11 Pro, TB-J706F)
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: PerleOS version
+      description: "Settings → About tablet → PerleOS version, or `adb shell getprop ro.perleos.version`"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Stock firmware before PerleOS
+      description: The Lenovo release on the tablet before PerleOS was installed (for example S620150), if known
+  - type: dropdown
+    id: install
+    attributes:
+      label: How this version was installed
+      options:
+        - Clean install (data formatted)
+        - Update through System updates
+        - Update by adb sideload
+    validations:
+      required: true
+  - type: input
+    id: component
+    attributes:
+      label: Affected part
+      description: The app or function, if known (for example Wi-Fi, camera, audio, System updates)
+  - type: textarea
+    id: description
+    attributes:
+      label: What happens
+      description: What you did, what you expected, and what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Say whether it happens every time, sometimes, or once
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log
+      description: "Attach `logcat.txt` from `adb logcat -b all -d`, taken right after the bug. Remove what you do not want to publish."
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the existing issues
+          required: true
+        - label: "The build is unmodified: not rooted, PerleOS kernel, no modules, no Google apps package"
+          required: true
