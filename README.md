@@ -30,7 +30,7 @@ Other models are not supported, including the TB-J706L (LTE), the YT-J706F (Yoga
 The issue form asks for the device, the PerleOS version, how PerleOS was installed, and the steps that make the bug happen.
 
 The version is shown in *Settings → About tablet → PerleOS version*, or given by `adb shell getprop ro.perleos.version`.
-Current builds show it in two forms, `24.0-<date>-UNOFFICIAL-j706f` in Settings and `0.1-<date>-UNOFFICIAL-j706f` from `getprop`; either is fine.
+It looks like `1.0-<date>-UNOFFICIAL-j706f`.
 
 Most bugs need a log. To take one:
 
